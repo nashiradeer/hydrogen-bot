@@ -46,7 +46,7 @@ pub enum Error {
     Http(http::Error),
 
     /// An error from [`tokio_tungstenite`].
-    Tungstenite(tokio_tungstenite::tungstenite::Error),
+    Tungstenite(Box<tokio_tungstenite::tungstenite::Error>),
 
     UrlParse(url::ParseError),
 
@@ -123,7 +123,7 @@ impl From<http::Error> for Error {
 
 impl From<tokio_tungstenite::tungstenite::Error> for Error {
     fn from(e: tokio_tungstenite::tungstenite::Error) -> Self {
-        Self::Tungstenite(e)
+        Self::Tungstenite(Box::new(e))
     }
 }
 
