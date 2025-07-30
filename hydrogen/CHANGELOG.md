@@ -1,5 +1,16 @@
 # Hydrogen // Changelog
 
+## [Unreleased]
+
+### Changed
+
+- Update Alpine Image to 3.22.1.
+- Update Debian Image to `bookworm-20250721-slim`.
+- Update `phf` to 0.12.1.
+- Update to Rust 1.88.0.
+- Update to `rust:1.88.0-alpine3.22` builder stage.
+- Update `tokio-tungstenite` to 0.27.0.
+
 ## [0.0.1-alpha.14] - 2025-06-11
 
 ### Added
@@ -102,7 +113,7 @@
 ### Fixed
 
 - Wrong play command message for playing = true and count >
-    1. ([#12](https://github.com/nashiradeer/hydrogen-bot/issues/12))
+  1. ([#12](https://github.com/nashiradeer/hydrogen-bot/issues/12))
 
 ### Removed
 
