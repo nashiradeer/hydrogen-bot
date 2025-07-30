@@ -195,7 +195,7 @@ impl PlayerManager {
         if result.is_empty() {
             for prefix in HYDROGEN_SEARCH_PREFIXES.iter() {
                 let result = node
-                    .load_track(&format!("{}{}", prefix, music))
+                    .load_track(&format!("{prefix}{music}"))
                     .await
                     .map_err(Error::from)?;
 
@@ -1061,7 +1061,7 @@ impl PlayerManager {
         let node = &self.lavalink.nodes()[node_id];
 
         let result = node
-            .load_track(&format!("ytsearch:{}", query))
+            .load_track(&format!("ytsearch:{query}"))
             .await
             .map_err(Error::from)?;
 
@@ -1078,7 +1078,7 @@ impl PlayerManager {
         let node = &self.lavalink.nodes()[node_id];
 
         let result = node
-            .load_track(&format!("ytsearch:\"{}\"", isrc))
+            .load_track(&format!("ytsearch:\"{isrc}\""))
             .await
             .map_err(Error::from)?;
 
@@ -1160,8 +1160,7 @@ impl PlayerManager {
 
         let result = node
             .load_track(&format!(
-                "https://www.youtube.com/watch?v={0}&list=RD{0}",
-                youtube_id
+                "https://www.youtube.com/watch?v={youtube_id}&list=RD{youtube_id}",
             ))
             .await
             .map_err(Error::from)?;
@@ -1288,7 +1287,7 @@ pub enum Error {
     /// Error when joining a voice channel.
     Join(JoinError),
     /// Error from the Serenity library.
-    Serenity(serenity::Error),
+    Serenity(Box<serenity::Error>),
     /// The guild channel was not found.
     GuildChannelNotFound,
     /// There's no player for the guild.
@@ -1298,9 +1297,9 @@ pub enum Error {
 impl Display for Error {
     fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
         match self {
-            Self::Lavalink(e) => write!(f, "Lavalink error: {}", e),
-            Self::Join(e) => write!(f, "Join error: {}", e),
-            Self::Serenity(e) => write!(f, "Serenity error: {}", e),
+            Self::Lavalink(e) => write!(f, "Lavalink error: {e}"),
+            Self::Join(e) => write!(f, "Join error: {e}"),
+            Self::Serenity(e) => write!(f, "Serenity error: {e}"),
             Self::NoAvailableLavalink => write!(f, "There's no available Lavalink node"),
             Self::InvalidGuildId => write!(f, "Invalid guild ID"),
             Self::GuildChannelNotFound => write!(f, "Guild channel was not found"),
@@ -1323,7 +1322,7 @@ impl From<JoinError> for Error {
 
 impl From<serenity::Error> for Error {
     fn from(e: serenity::Error) -> Self {
-        Self::Serenity(e)
+        Self::Serenity(Box::new(e))
     }
 }
 

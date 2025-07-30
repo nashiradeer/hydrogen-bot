@@ -266,7 +266,7 @@ impl Rest {
     pub async fn get_players(&self, session_id: &str) -> Result<Vec<Player>> {
         self.call_res(
             Method::GET,
-            self.build_url(&format!("/v4/sessions/{}/players", session_id))?,
+            self.build_url(&format!("/v4/sessions/{session_id}/players"))?,
             &[("trace", &self.trace.to_string())],
         )
         .await
@@ -278,7 +278,7 @@ impl Rest {
     pub async fn get_player(&self, session_id: &str, guild_id: &str) -> Result<Option<Player>> {
         self.call_res(
             Method::GET,
-            self.build_url(&format!("/v4/sessions/{}/players/{}", session_id, guild_id))?,
+            self.build_url(&format!("/v4/sessions/{session_id}/players/{guild_id}"))?,
             &[("trace", &self.trace.to_string())],
         )
         .await
@@ -294,7 +294,7 @@ impl Rest {
     ) -> Result<Player> {
         self.call_req_res(
             Method::PATCH,
-            self.build_url(&format!("/v4/sessions/{}/players/{}", session_id, guild_id))?,
+            self.build_url(&format!("/v4/sessions/{session_id}/players/{guild_id}"))?,
             &[
                 ("noReplace", &no_replace.to_string()),
                 ("trace", &self.trace.to_string()),
@@ -310,7 +310,7 @@ impl Rest {
     pub async fn destroy_player(&self, session_id: &str, guild_id: &str) -> Result<()> {
         self.call(
             Method::DELETE,
-            self.build_url(&format!("/v4/sessions/{}/players/{}", session_id, guild_id))?,
+            self.build_url(&format!("/v4/sessions/{session_id}/players/{guild_id}"))?,
             &[("trace", &self.trace.to_string())],
         )
         .await
@@ -324,7 +324,7 @@ impl Rest {
     ) -> Result<UpdateSessionResponse> {
         self.call_req_res(
             Method::PATCH,
-            self.build_url(&format!("/v4/sessions/{}", session_id))?,
+            self.build_url(&format!("/v4/sessions/{session_id}"))?,
             &[("trace", &self.trace.to_string())],
             session,
         )

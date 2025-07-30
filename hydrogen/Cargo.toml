@@ -1,9 +1,9 @@
 [package]
 name = "hydrogen"
-version = "0.0.1-alpha.14"
+version = "0.0.1-alpha.15"
 authors = ["Nashira Deer <nashiradeer@gmail.com>"]
 edition = "2024"
-rust-version = "1.85.0"
+rust-version = "1.88.0"
 description = "Discord music bot powered by Lavalink and focusing on performance, features, usability and practicality."
 readme = "README.md"
 keywords = ["discord", "lavalink", "music"]
@@ -36,7 +36,7 @@ version = "0.12.10"
 features = ["sync"]
 
 [dependencies.phf]
-version = "0.11.2"
+version = "0.12.1"
 features = ["macros"]
 
 [dependencies.serenity]
